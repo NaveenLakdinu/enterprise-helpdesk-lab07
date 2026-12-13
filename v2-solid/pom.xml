@@ -22,6 +22,17 @@
       <version>5.11.4</version>
       <scope>test</scope>
     </dependency>
+    <!-- Jakarta Tags (JSTL): API and implementation for JSP Views -->
+<dependency>
+    <groupId>jakarta.servlet.jsp.jstl</groupId>
+    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+    <version>3.0.2</version>
+</dependency>
+<dependency>
+    <groupId>org.glassfish.web</groupId>
+    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+    <version>3.0.1</version>
+</dependency>
   </dependencies>
   <!-- Compiler supports release 21; Surefire runs JUnit 5; WAR plugin supports modern JDKs. Versions pinned for reproducible lessons. -->
   <build>
