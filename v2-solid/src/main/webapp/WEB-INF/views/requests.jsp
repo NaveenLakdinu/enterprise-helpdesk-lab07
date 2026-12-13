@@ -4,34 +4,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Enterprise Helpdesk - Requests</title>
+    <title>Enterprise Helpdesk - Submitted Requests</title>
     <style>
-        body {
-            font: 18px system-ui;
-            max-width: 850px;
-            margin: 3rem auto;
-            background: #eef3f8;
-            color: #142B49;
-        }
-        main { background: #FFFFFF; padding: 2rem; }
-        a { color: #C92D35; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border-bottom: 1px solid #cad4df; padding: .6rem; text-align: left; }
-        th { background: #e5edf5; }
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f5f7fa; color: #1f2933; }
+        main { max-width: 720px; margin: 0 auto; background: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        nav { margin-bottom: 1.5rem; }
+        nav a { margin-right: 1rem; color: #0f4c81; text-decoration: none; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { border: 1px solid #cbd2d9; padding: 0.6rem; text-align: left; }
+        th { background: #e6eef8; }
+        footer { margin-top: 2rem; font-size: 0.9rem; color: #52606d; }
     </style>
 </head>
 <body>
 <main>
-    <h1>Enterprise Helpdesk</h1>
-    <p>Local educational demo. Data is lost on restart.
-       Notifications are SIMULATED.</p>
-    <nav>
-        <a href="${pageContext.request.contextPath}/request">New request</a> |
-        <a href="${pageContext.request.contextPath}/requests">Submitted requests</a>
-    </nav>
+    <%@ include file="fragments/header.jspf" %>
 
     <h2>Submitted requests</h2>
-
     <c:choose>
         <c:when test="${empty requests}">
             <p>No requests yet.</p>
@@ -39,26 +28,28 @@
         <c:otherwise>
             <table>
                 <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Type</th>
-                    <th>Priority</th>
-                </tr>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Priority</th>
+                    </tr>
                 </thead>
                 <tbody>
-                <c:forEach var="item" items="${requests}">
-                    <tr>
-                        <td><c:out value="${item.id}" /></td>
-                        <td><c:out value="${item.name}" /></td>
-                        <td><c:out value="${item.type}" /></td>
-                        <td><c:out value="${item.priority}" /></td>
-                    </tr>
-                </c:forEach>
+                    <c:forEach var="row" items="${requests}">
+                        <tr>
+                            <td><c:out value="${row.id}" /></td>
+                            <td><c:out value="${row.name}" /></td>
+                            <td><c:out value="${row.type}" /></td>
+                            <td><c:out value="${row.priority}" /></td>
+                        </tr>
+                    </c:forEach>
                 </tbody>
             </table>
         </c:otherwise>
     </c:choose>
+
+    <jsp:include page="/WEB-INF/views/fragments/footer.jsp" />
 </main>
 </body>
 </html>

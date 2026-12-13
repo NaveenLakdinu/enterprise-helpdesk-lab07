@@ -1,0 +1,7 @@
+<h1>Enterprise Helpdesk</h1>
+<p>Local educational demo. Data is lost on restart.
+   Notifications are SIMULATED.</p>
+<nav>
+    <a href="${pageContext.request.contextPath}/request">New request</a> |
+    <a href="${pageContext.request.contextPath}/requests">Submitted requests</a>
+</nav>
