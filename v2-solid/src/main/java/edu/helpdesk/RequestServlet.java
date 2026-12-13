@@ -3,6 +3,8 @@ package edu.helpdesk;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
 import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 
 public class RequestServlet extends HttpServlet {
   private RequestService service;
@@ -14,9 +16,26 @@ public class RequestServlet extends HttpServlet {
   }
 
   @Override
-  protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
-    if (req.getServletPath().equals("/requests")) renderer.listing(res, service.list());
-    else renderer.form(res);
+  protected void doGet(HttpServletRequest req, HttpServletResponse res)
+      throws ServletException, IOException {
+    if (req.getServletPath().equals("/requests")) {
+      List> viewRows =
+          service.list().stream()
+              .map(
+                  item ->
+                      Map.of(
+                          "id", item.id(),
+                          "name", item.name(),
+                          "type", item.type(),
+                          "priority", item.priority()))
+              .toList();
+
+      req.setAttribute("requests", viewRows);
+      req.getRequestDispatcher("/WEB-INF/views/requests.jsp").forward(req, res);
+      return;
+    }
+
+    renderer.form(res);
   }
 
   @Override
