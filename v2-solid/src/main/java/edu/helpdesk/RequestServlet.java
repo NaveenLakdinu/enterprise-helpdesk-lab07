@@ -1,7 +1,9 @@
 package edu.helpdesk;
 
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.*;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -19,11 +21,11 @@ public class RequestServlet extends HttpServlet {
   protected void doGet(HttpServletRequest req, HttpServletResponse res)
       throws ServletException, IOException {
     if (req.getServletPath().equals("/requests")) {
-      List> viewRows =
+      java.util.List<java.util.Map<String, String>> viewRows =
           service.list().stream()
               .map(
                   item ->
-                      Map.of(
+                      java.util.Map.of(
                           "id", item.id(),
                           "name", item.name(),
                           "type", item.type(),
